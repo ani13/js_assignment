@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crochet Buddy</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Crochet Buddy</h1>
+
+    <nav>
+        <button data-view="projects" class="active">My Projects</button>
+        <button data-view="editor">Pattern Editor</button>
+        <button data-view="tracker">Progress Tracker</button>
+        <button data-view="calculator">Calculator</button>
+    </nav>
+
+    <button id="theme-toggle">Change theme</button>
+</header>
+
+<main>
+    <div class="project-selection">
+        <label for="active-project">Current project</label>
+        <select id="active-project">
+            <option value="">Select a project</option>
+        </select>
+    </div>
+
+    <!-- My Projects -->
+    <section id="projects" class="page">
+        <h2>My Projects</h2>
+
+        <form id="project-form">
+            <h3>Project details</h3>
+
+            <input type="hidden" name="id">
+
+            <label>
+                Project name
+                <input type="text" name="title" required>
+            </label>
+
+            <label>
+                Hook size (mm)
+                <input type="number" name="hookSize"
+                       min="0.5" max="30" step="0.25" required>
+            </label>
+
+            <label>
+                Yarn
+                <input type="text" name="yarn">
+            </label>
+
+            <label>
+                Original pattern URL
+                <input type="url" name="sourceUrl">
+            </label>
+
+            <label>
+                Notes
+                <textarea name="notes" rows="3"></textarea>
+            </label>
+
+            <div class="actions">
+                <button type="submit">Save project</button>
+                <button type="button" id="cancel-edit" hidden>Cancel</button>
+            </div>
+        </form>
+
+        <input type="search" id="project-search"
+               placeholder="Search projects..."
+               aria-label="Search projects">
+
+        <div id="project-list" class="project-list"></div>
+    </section>
+
+    <!-- Pattern Editor -->
+    <section id="editor" class="page" hidden>
+        <h2>Pattern Editor</h2>
+
+        <form id="pattern-form">
+            <label>
+                Original pattern
+                <textarea name="originalPattern" rows="6"
+                          placeholder="Paste the original pattern here..."></textarea>
+            </label>
+
+            <button type="submit">Save original pattern</button>
+        </form>
+
+        <div class="panel">
+            <h3>Pattern templates</h3>
+
+            <select id="template-select" aria-label="Pattern template">
+                <option value="">Choose a template</option>
+            </select>
+
+            <button id="load-template">Load template</button>
+            <p id="template-status" role="status"></p>
+        </div>
+
+        <form id="row-form">
+            <h3>Add or edit a row</h3>
+
+            <input type="hidden" name="id">
+
+            <label>
+                Original instruction
+                <input type="text" name="instruction"
+                       placeholder="(2 sc, inc) x 6" required>
+            </label>
+
+            <label>
+                My modification
+                <input type="text" name="modification">
+            </label>
+
+            <label>
+                Expected stitches
+                <input type="number" name="stitches" min="1" required>
+            </label>
+
+            <label>
+                Repeats
+                <input type="number" name="repeats" min="1" value="1" required>
+            </label>
+
+            <label>
+                Row notes
+                <textarea name="notes" rows="2"></textarea>
+            </label>
+
+            <button type="submit">Save row</button>
+        </form>
+
+        <div id="row-list"></div>
+    </section>
+
+    <!-- Progress Tracker -->
+    <section id="tracker" class="page" hidden>
+        <h2>Progress Tracker</h2>
+
+        <p id="tracker-empty">Select a project with pattern rows.</p>
+
+        <div id="tracker-content" hidden>
+            <div class="panel">
+                <h3 id="row-position">Row 1</h3>
+
+                <p id="current-instruction"></p>
+                <p id="current-notes"></p>
+
+                <progress id="project-progress" value="0" max="100"></progress>
+                <p id="progress-label">0% completed</p>
+            </div>
+
+            <div class="counters">
+                <div class="panel counter">
+                    <h3>Stitch counter</h3>
+
+                    <p id="stitch-count" class="counter-value">0</p>
+
+                    <div class="actions">
+                        <button data-counter="stitch" data-change="-1">−</button>
+                        <button data-counter="stitch" data-change="1">+</button>
+                    </div>
+                </div>
+
+                <div class="panel counter">
+                    <h3>Repeat counter</h3>
+
+                    <p id="repeat-count" class="counter-value">0</p>
+
+                    <div class="actions">
+                        <button data-counter="repeat" data-change="-1">−</button>
+                        <button data-counter="repeat" data-change="1">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="previous-row">Previous row</button>
+                <button id="next-row">Complete row</button>
+                <button id="reset-row">Reset counters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gauge Calculator -->
+    <section id="calculator" class="page" hidden>
+        <h2>Gauge Calculator</h2>
+
+        <form id="calculator-form">
+            <label>
+                Stitches per 10 cm
+                <input type="number" name="gaugeStitches"
+                       min="1" step="any" required>
+            </label>
+
+            <label>
+                Rows per 10 cm
+                <input type="number" name="gaugeRows"
+                       min="1" step="any" required>
+            </label>
+
+            <label>
+                Desired width (cm)
+                <input type="number" name="width"
+                       min="1" step="any" required>
+            </label>
+
+            <label>
+                Desired height (cm)
+                <input type="number" name="height"
+                       min="1" step="any" required>
+            </label>
+
+            <button type="submit">Calculate</button>
+        </form>
+
+        <div id="calculator-result" class="panel" aria-live="polite" hidden></div>
+    </section>
+
+</main>
+
+<script type="module" src="./js/main.js"></script>
+
+</body>
+</html>

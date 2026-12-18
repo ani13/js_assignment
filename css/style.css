@@ -1,0 +1,184 @@
+:root {
+    --background: #f7f5ef;
+    --surface: #ffffff;
+    --text: #30382e;
+    --primary: #637b58;
+    --border: #dedfd6;
+}
+
+[data-theme="dark"] {
+    --background: #20241f;
+    --surface: #2e342c;
+    --text: #f0f1eb;
+    --primary: #637b58;
+    --border: #50594d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+header {
+    padding: 20px 5%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+nav, .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(0.9);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+nav button {
+    background: transparent;
+    color: var(--text);
+}
+
+nav button.active {
+    background: var(--primary);
+    color: white;
+}
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.project-selection {
+    margin-bottom: 24px;
+}
+
+.page {
+    margin-bottom: 30px;
+}
+
+form, .panel, .project-card, .row-card {
+    padding: 24px;
+    margin-bottom: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+#project-search {
+    margin-bottom: 20px;
+}
+
+.project-list, .counters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.counter {
+    text-align: center;
+}
+
+.counter-value {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.counter .actions {
+    justify-content: center;
+}
+
+.counter button {
+    font-size: 22px;
+    min-width: 60px;
+}
+
+progress {
+    width: 100%;
+    accent-color: var(--primary);
+}
+
+@media (max-width: 600px) {
+    .project-list, .counters {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    form, .panel {
+        padding: 16px;
+    }
+}
