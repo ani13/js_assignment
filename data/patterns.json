@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "name": "Single Crochet Swatch",
+    "originalPattern": "Chain 13. Work 12 single crochet stitches in each row.",
+    "rows": [
+      {
+        "instruction": "Sc in second chain from hook and across",
+        "stitches": 12,
+        "repeats": 1
+      },
+      {
+        "instruction": "Ch 1, turn, sc across",
+        "stitches": 12,
+        "repeats": 1
+      },
+      {
+        "instruction": "Ch 1, turn, sc across",
+        "stitches": 12,
+        "repeats": 1
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Basic Crochet Circle",
+    "originalPattern": "Start with a magic ring and increase by 6 stitches in each round.",
+    "rows": [
+      {
+        "instruction": "6 sc in magic ring",
+        "stitches": 6,
+        "repeats": 1
+      },
+      {
+        "instruction": "Inc in each stitch",
+        "stitches": 12,
+        "repeats": 6
+      },
+      {
+        "instruction": "(1 sc, inc) x 6",
+        "stitches": 18,
+        "repeats": 6
+      },
+      {
+        "instruction": "(2 sc, inc) x 6",
+        "stitches": 24,
+        "repeats": 6
+      }
+    ]
+  }
+]
