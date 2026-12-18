@@ -38,7 +38,7 @@ const calculatorForm = document.getElementById("calculator-form");
 const projectSearch = document.getElementById("project-search");
 
 function getActiveProject() {
-    return projects.find(project => project.id === activeProjectId);
+    return projects.find((project) => project.id === activeProjectId);
 }
 
 function getFormData(form) {
@@ -119,7 +119,7 @@ function handleProjectSubmit(event) {
     }
 
     if (id) {
-        const project = projects.find(item => item.id === id);
+        const project = projects.find((item) => item.id === id);
 
         if (!project) {
             return;
@@ -147,7 +147,7 @@ function handleProjectAction(event) {
     }
 
     const { action, id } = button.dataset;
-    const project = projects.find(item => item.id === id);
+    const project = projects.find((item) => item.id === id);
 
     if (!project) {
         return;
@@ -169,7 +169,7 @@ function handleProjectAction(event) {
                 return;
             }
 
-            projects = projects.filter(item => item.id !== id);
+            projects = projects.filter((item) => item.id !== id);
 
             if (activeProjectId === id) {
                 activeProjectId = projects[0]?.id ?? null;
@@ -234,7 +234,7 @@ function handleRowAction(event) {
     }
 
     const { action, id } = button.dataset;
-    const row = project.rows.find(item => item.id === id);
+    const row = project.rows.find((item) => item.id === id);
 
     if (!row) {
         return;
@@ -260,9 +260,7 @@ function handleTemplateLoad() {
     const project = getActiveProject();
     const selectedId = document.getElementById("template-select").value;
 
-    const template = templates.find(item =>
-        String(item.id) === selectedId
-    );
+    const template = templates.find((item) => String(item.id) === selectedId);
 
     if (!project || !template) {
         return;
@@ -274,7 +272,7 @@ function handleTemplateLoad() {
         }
     }
 
-    const index = projects.findIndex(item => item.id === project.id);
+    const index = projects.findIndex((item) => item.id === project.id);
 
     projects[index] = new Project({
         ...project,
@@ -286,8 +284,7 @@ function handleTemplateLoad() {
     resetRowForm();
     saveChanges();
 
-    document.getElementById("template-status").textContent =
-        "Template loaded successfully.";
+    document.getElementById("template-status").textContent = "Template loaded successfully.";
 }
 
 // Progress tracker
@@ -349,9 +346,7 @@ function handleCalculatorSubmit(event) {
 function toggleTheme() {
     const root = document.documentElement;
 
-    const theme = root.dataset.theme === "dark"
-        ? "light"
-        : "dark";
+    const theme = root.dataset.theme === "dark" ? "light" : "dark";
 
     root.dataset.theme = theme;
     saveTheme(theme);
@@ -360,8 +355,7 @@ function toggleTheme() {
 // Synchronize data between browser tabs
 
 function handleStorageChange(event) {
-    if (event.storageArea !== localStorage ||
-        (event.key !== PROJECTS_KEY && event.key !== null)) {
+    if (event.storageArea !== localStorage || (event.key !== PROJECTS_KEY && event.key !== null)) {
         return;
     }
 
@@ -384,7 +378,7 @@ function handleStorageChange(event) {
 // Event listeners
 
 function registerEvents() {
-    document.querySelector("nav").addEventListener("click", event => {
+    document.querySelector("nav").addEventListener("click", (event) => {
         const button = event.target.closest("button[data-view]");
 
         if (button) {
@@ -392,51 +386,42 @@ function registerEvents() {
         }
     });
 
-    document.getElementById("active-project")
-        .addEventListener("change", event => {
-            selectProject(event.target.value);
-        });
+    document.getElementById("active-project").addEventListener("change", (event) => {
+        selectProject(event.target.value);
+    });
 
     projectForm.addEventListener("submit", handleProjectSubmit);
 
-    document.getElementById("cancel-edit")
-        .addEventListener("click", resetProjectForm);
+    document.getElementById("cancel-edit").addEventListener("click", resetProjectForm);
 
-    projectSearch.addEventListener("input", event => {
+    projectSearch.addEventListener("input", (event) => {
         renderProjects(projects, event.target.value);
     });
 
-    document.getElementById("project-list")
-        .addEventListener("click", handleProjectAction);
+    document.getElementById("project-list").addEventListener("click", handleProjectAction);
 
     patternForm.addEventListener("submit", handlePatternSubmit);
     rowForm.addEventListener("submit", handleRowSubmit);
 
-    document.getElementById("cancel-row-edit")
-        .addEventListener("click", resetRowForm);
+    document.getElementById("cancel-row-edit").addEventListener("click", resetRowForm);
 
-    document.getElementById("row-list")
-        .addEventListener("click", handleRowAction);
+    document.getElementById("row-list").addEventListener("click", handleRowAction);
 
-    document.getElementById("load-template")
-        .addEventListener("click", handleTemplateLoad);
+    document.getElementById("load-template").addEventListener("click", handleTemplateLoad);
 
-    document.getElementById("tracker-content")
-        .addEventListener("click", handleCounterClick);
+    document.getElementById("tracker-content").addEventListener("click", handleCounterClick);
 
-    document.getElementById("next-row")
-        .addEventListener("click", () => updateTracker("next"));
+    document.getElementById("next-row").addEventListener("click", () => updateTracker("next"));
 
-    document.getElementById("previous-row")
+    document
+        .getElementById("previous-row")
         .addEventListener("click", () => updateTracker("previous"));
 
-    document.getElementById("reset-row")
-        .addEventListener("click", () => updateTracker("reset"));
+    document.getElementById("reset-row").addEventListener("click", () => updateTracker("reset"));
 
     calculatorForm.addEventListener("submit", handleCalculatorSubmit);
 
-    document.getElementById("theme-toggle")
-        .addEventListener("click", toggleTheme);
+    document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
 
     window.addEventListener("storage", handleStorageChange);
 }
@@ -449,13 +434,11 @@ async function initialize() {
 
         const session = loadSession();
 
-        activeProjectId = projects.some(project =>
-            project.id === session.projectId
-        ) ? session.projectId : projects[0]?.id ?? null;
+        activeProjectId = projects.some((project) => project.id === session.projectId)
+            ? session.projectId
+            : (projects[0]?.id ?? null);
 
-        activeView = views.includes(session.view)
-            ? session.view
-            : "projects";
+        activeView = views.includes(session.view) ? session.view : "projects";
 
         document.documentElement.dataset.theme = loadTheme();
     } catch (error) {

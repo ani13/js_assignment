@@ -18,17 +18,17 @@ function createButton(text, action, id) {
 }
 
 export function showView(view) {
-    document.querySelectorAll(".page").forEach(page => {
+    document.querySelectorAll(".page").forEach((page) => {
         page.hidden = page.id !== view;
     });
 
-    document.querySelectorAll("nav button").forEach(button => {
+    document.querySelectorAll("nav button").forEach((button) => {
         button.classList.toggle("active", button.dataset.view === view);
     });
 }
 
 export function fillForm(form, data) {
-    Array.from(form.elements).forEach(element => {
+    Array.from(form.elements).forEach((element) => {
         if (element.name && Object.hasOwn(data, element.name)) {
             element.value = data[element.name];
         }
@@ -40,7 +40,7 @@ export function renderProjectOptions(projects, selectedId) {
 
     select.replaceChildren(new Option("Select a project", ""));
 
-    projects.forEach(project => {
+    projects.forEach((project) => {
         select.add(new Option(project.title, project.id));
     });
 
@@ -50,7 +50,7 @@ export function renderProjectOptions(projects, selectedId) {
 export function renderProjects(projects, search = "") {
     const container = document.getElementById("project-list");
 
-    const filteredProjects = projects.filter(project =>
+    const filteredProjects = projects.filter((project) =>
         project.title.toLowerCase().includes(search.toLowerCase())
     );
 
@@ -61,7 +61,7 @@ export function renderProjects(projects, search = "") {
         return;
     }
 
-    filteredProjects.forEach(project => {
+    filteredProjects.forEach((project) => {
         const card = createElement("article", "", "project-card");
 
         const progress = document.createElement("progress");
@@ -127,13 +127,15 @@ export function renderEditor(project) {
 
     patternForm.elements.originalPattern.value = project?.originalPattern ?? "";
 
-    document.querySelectorAll(
-        "#pattern-form textarea, #pattern-form button, " +
-        "#row-form input, #row-form textarea, #row-form button, " +
-        "#template-select, #load-template"
-    ).forEach(element => {
-        element.disabled = !project;
-    });
+    document
+        .querySelectorAll(
+            "#pattern-form textarea, #pattern-form button, " +
+                "#row-form input, #row-form textarea, #row-form button, " +
+                "#template-select, #load-template"
+        )
+        .forEach((element) => {
+            element.disabled = !project;
+        });
 
     renderRows(project);
 }
@@ -156,26 +158,21 @@ export function renderTracker(project) {
 
     document.getElementById("current-notes").textContent = row.notes;
 
-    document.getElementById("stitch-count").textContent =
-        `${row.stitchCount} / ${row.stitches}`;
+    document.getElementById("stitch-count").textContent = `${row.stitchCount} / ${row.stitches}`;
 
-    document.getElementById("repeat-count").textContent =
-        `${row.repeatCount} / ${row.repeats}`;
+    document.getElementById("repeat-count").textContent = `${row.repeatCount} / ${row.repeats}`;
 
     document.getElementById("project-progress").value = project.progress;
 
-    document.getElementById("progress-label").textContent =
-        `${project.progress}% completed`;
+    document.getElementById("progress-label").textContent = `${project.progress}% completed`;
 
-    document.getElementById("previous-row").disabled =
-        project.currentRowIndex === 0;
+    document.getElementById("previous-row").disabled = project.currentRowIndex === 0;
 
     const nextButton = document.getElementById("next-row");
 
     nextButton.textContent = row.completed ? "Next row" : "Complete row";
 
-    nextButton.disabled =
-        row.completed && project.currentRowIndex === project.rows.length - 1;
+    nextButton.disabled = row.completed && project.currentRowIndex === project.rows.length - 1;
 }
 
 export function renderTemplates(templates) {
@@ -183,7 +180,7 @@ export function renderTemplates(templates) {
 
     select.replaceChildren(new Option("Choose a template", ""));
 
-    templates.forEach(template => {
+    templates.forEach((template) => {
         select.add(new Option(template.name, template.id));
     });
 }
@@ -191,8 +188,7 @@ export function renderTemplates(templates) {
 export function renderCalculatorResult({ stitches, rows }) {
     const result = document.getElementById("calculator-result");
 
-    result.textContent =
-        `Estimated stitches: ${stitches} | Estimated rows: ${rows}`;
+    result.textContent = `Estimated stitches: ${stitches} | Estimated rows: ${rows}`;
 
     result.hidden = false;
 }

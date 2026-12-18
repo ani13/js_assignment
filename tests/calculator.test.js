@@ -45,11 +45,13 @@ describe("Gauge Calculator", () => {
     });
 
     test("throws an error for invalid input", () => {
-        expect(() => calculateGauge({
-            gaugeStitches: 0,
-            gaugeRows: 25,
-            width: 40,
-            height: 30
-        })).toThrow("All values must be positive numbers");
+        expect(() =>
+            calculateGauge({
+                gaugeStitches: 0,
+                gaugeRows: 25,
+                width: 40,
+                height: 30
+            })
+        ).toThrow("All values must be positive numbers");
     });
 });

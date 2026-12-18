@@ -41,8 +41,7 @@ describe("Counter", () => {
     });
 
     test("rejects negative initial values", () => {
-        expect(() => new Counter(-1))
-            .toThrow("Invalid counter value");
+        expect(() => new Counter(-1)).toThrow("Invalid counter value");
     });
 });
 
@@ -63,8 +62,7 @@ describe("LimitedCounter", () => {
     });
 
     test("rejects an invalid limit", () => {
-        expect(() => new LimitedCounter(0))
-            .toThrow("Invalid counter limit");
+        expect(() => new LimitedCounter(0)).toThrow("Invalid counter limit");
     });
 
     test("supports inherited reset method", () => {

@@ -41,7 +41,9 @@ header {
     flex-wrap: wrap;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     margin-top: 0;
 }
 
@@ -50,7 +52,8 @@ header h1 {
     font-size: 24px;
 }
 
-nav, .actions {
+nav,
+.actions {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
@@ -99,7 +102,10 @@ main {
     margin-bottom: 30px;
 }
 
-form, .panel, .project-card, .row-card {
+form,
+.panel,
+.project-card,
+.row-card {
     padding: 24px;
     margin-bottom: 20px;
     background: var(--surface);
@@ -120,7 +126,9 @@ label {
     font-size: 14px;
 }
 
-input, textarea, select {
+input,
+textarea,
+select {
     width: 100%;
     padding: 10px;
     border: 1px solid var(--border);
@@ -138,7 +146,8 @@ textarea {
     margin-bottom: 20px;
 }
 
-.project-list, .counters {
+.project-list,
+.counters {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
@@ -169,7 +178,8 @@ progress {
 }
 
 @media (max-width: 600px) {
-    .project-list, .counters {
+    .project-list,
+    .counters {
         grid-template-columns: 1fr;
     }
 
@@ -178,7 +188,8 @@ progress {
         flex-direction: column;
     }
 
-    form, .panel {
+    form,
+    .panel {
         padding: 16px;
     }
 }

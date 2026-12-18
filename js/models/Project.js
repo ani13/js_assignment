@@ -1,21 +1,20 @@
 import { LimitedCounter } from "./Counter.js";
 
 function createRow({
-                       id = crypto.randomUUID(),
-                       instruction,
-                       modification = "",
-                       stitches,
-                       repeats = 1,
-                       notes = "",
-                       stitchCount = 0,
-                       repeatCount = 0,
-                       completed = false
-                   }) {
+    id = crypto.randomUUID(),
+    instruction,
+    modification = "",
+    stitches,
+    repeats = 1,
+    notes = "",
+    stitchCount = 0,
+    repeatCount = 0,
+    completed = false
+}) {
     stitches = Number(stitches);
     repeats = Number(repeats);
 
-    if (!Number.isInteger(stitches) || stitches < 1 ||
-        !Number.isInteger(repeats) || repeats < 1) {
+    if (!Number.isInteger(stitches) || stitches < 1 || !Number.isInteger(repeats) || repeats < 1) {
         throw new Error("Invalid stitch or repeat count");
     }
 
@@ -34,16 +33,16 @@ function createRow({
 
 export class Project {
     constructor({
-                    id = crypto.randomUUID(),
-                    title,
-                    hookSize,
-                    yarn = "",
-                    sourceUrl = "",
-                    notes = "",
-                    originalPattern = "",
-                    rows = [],
-                    currentRowId = null
-                }) {
+        id = crypto.randomUUID(),
+        title,
+        hookSize,
+        yarn = "",
+        sourceUrl = "",
+        notes = "",
+        originalPattern = "",
+        rows = [],
+        currentRowId = null
+    }) {
         this.id = id;
         this.title = title.trim();
         this.hookSize = Number(hookSize);
@@ -51,11 +50,11 @@ export class Project {
         this.sourceUrl = sourceUrl;
         this.notes = notes;
         this.originalPattern = originalPattern;
-        this.rows = rows.map(row => createRow(row));
+        this.rows = rows.map((row) => createRow(row));
 
-        this.currentRowId = this.rows.some(row => row.id === currentRowId)
+        this.currentRowId = this.rows.some((row) => row.id === currentRowId)
             ? currentRowId
-            : this.rows[0]?.id ?? null;
+            : (this.rows[0]?.id ?? null);
     }
 
     updateDetails({ title, hookSize, yarn, sourceUrl, notes }) {
@@ -76,7 +75,7 @@ export class Project {
     }
 
     updateRow(id, data) {
-        const index = this.rows.findIndex(row => row.id === id);
+        const index = this.rows.findIndex((row) => row.id === id);
 
         if (index !== -1) {
             this.rows[index] = createRow({
@@ -88,7 +87,7 @@ export class Project {
     }
 
     deleteRow(id) {
-        const index = this.rows.findIndex(row => row.id === id);
+        const index = this.rows.findIndex((row) => row.id === id);
 
         if (index === -1) {
             return;
@@ -103,11 +102,11 @@ export class Project {
     }
 
     get currentRow() {
-        return this.rows.find(row => row.id === this.currentRowId);
+        return this.rows.find((row) => row.id === this.currentRowId);
     }
 
     get currentRowIndex() {
-        return this.rows.findIndex(row => row.id === this.currentRowId);
+        return this.rows.findIndex((row) => row.id === this.currentRowId);
     }
 
     get progress() {
@@ -115,9 +114,9 @@ export class Project {
             return 0;
         }
 
-        const completedRows = this.rows.filter(row => row.completed);
+        const completedRows = this.rows.filter((row) => row.completed);
 
-        return Math.round(completedRows.length / this.rows.length * 100);
+        return Math.round((completedRows.length / this.rows.length) * 100);
     }
 
     changeCounter(type, change) {

@@ -14,7 +14,7 @@ export function loadProjects() {
         return [];
     }
 
-    return JSON.parse(data).map(project => new Project(project));
+    return JSON.parse(data).map((project) => new Project(project));
 }
 
 export function saveSession(session) {
@@ -24,10 +24,12 @@ export function saveSession(session) {
 export function loadSession() {
     const data = sessionStorage.getItem(SESSION_KEY);
 
-    return data ? JSON.parse(data) : {
-        projectId: null,
-        view: "projects"
-    };
+    return data
+        ? JSON.parse(data)
+        : {
+              projectId: null,
+              view: "projects"
+          };
 }
 
 export function saveTheme(theme) {
@@ -37,8 +39,8 @@ export function saveTheme(theme) {
 export function loadTheme() {
     const cookie = document.cookie
         .split(";")
-        .map(item => item.trim())
-        .find(item => item.startsWith("theme="));
+        .map((item) => item.trim())
+        .find((item) => item.startsWith("theme="));
 
     return cookie === "theme=dark" ? "dark" : "light";
 }

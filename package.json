@@ -1,24 +1,34 @@
 {
-  "name": "crochet-buddy",
-  "version": "1.0.0",
-  "description": "A personal crochet pattern editor and progress tracker",
-  "main": "index.js",
-  "scripts": {
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ani13/js_assignment.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/ani13/js_assignment/issues"
-  },
-  "homepage": "https://github.com/ani13/js_assignment#readme",
-  "devDependencies": {
-    "jest": "^30.5.2"
-  }
+    "name": "crochet-buddy",
+    "version": "1.0.0",
+    "description": "A personal crochet pattern editor and progress tracker",
+    "main": "index.js",
+    "scripts": {
+        "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "lint": "eslint .",
+        "prepare": "husky"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ani13/js_assignment.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "module",
+    "bugs": {
+        "url": "https://github.com/ani13/js_assignment/issues"
+    },
+    "homepage": "https://github.com/ani13/js_assignment#readme",
+    "devDependencies": {
+        "@eslint/js": "^9.39.5",
+        "eslint": "^9.39.5",
+        "globals": "^16.5.0",
+        "husky": "^9.1.7",
+        "jest": "^30.5.2",
+        "lint-staged": "^16.4.0",
+        "prettier": "^3.10.3"
+    }
 }
