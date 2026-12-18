@@ -4,7 +4,7 @@
   "description": "A personal crochet pattern editor and progress tracker",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "repository": {
     "type": "git",
@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/ani13/js_assignment/issues"
   },
-  "homepage": "https://github.com/ani13/js_assignment#readme"
+  "homepage": "https://github.com/ani13/js_assignment#readme",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
 }
