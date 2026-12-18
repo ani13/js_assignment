@@ -1,6 +1,5 @@
 export async function loadPatterns() {
     const url = new URL("../../data/patterns.json", import.meta.url);
-
     const response = await fetch(url);
 
     if (!response.ok) {

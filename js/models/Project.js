@@ -77,13 +77,28 @@ export class Project {
     updateRow(id, data) {
         const index = this.rows.findIndex((row) => row.id === id);
 
-        if (index !== -1) {
-            this.rows[index] = createRow({
-                ...this.rows[index],
-                ...data,
-                id
-            });
+        if (index === -1) {
+            return;
         }
+
+        const oldRow = this.rows[index];
+
+        const updatedRow = createRow({
+            ...oldRow,
+            ...data,
+            id
+        });
+
+        if (
+            oldRow.instruction !== updatedRow.instruction ||
+            oldRow.modification !== updatedRow.modification ||
+            oldRow.stitches !== updatedRow.stitches ||
+            oldRow.repeats !== updatedRow.repeats
+        ) {
+            updatedRow.completed = false;
+        }
+
+        this.rows[index] = updatedRow;
     }
 
     deleteRow(id) {
@@ -115,7 +130,6 @@ export class Project {
         }
 
         const completedRows = this.rows.filter((row) => row.completed);
-
         return Math.round((completedRows.length / this.rows.length) * 100);
     }
 
@@ -162,7 +176,6 @@ export class Project {
         }
 
         this.currentRow.completed = true;
-
         const nextRow = this.rows[this.currentRowIndex + 1];
 
         if (nextRow) {
