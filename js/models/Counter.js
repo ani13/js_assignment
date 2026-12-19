@@ -45,10 +45,6 @@ export class LimitedCounter extends Counter {
         this.#limit = limit;
     }
 
-    get limit() {
-        return this.#limit;
-    }
-
     increment() {
         if (this.value < this.#limit) {
             super.increment();
