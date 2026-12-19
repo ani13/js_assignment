@@ -40,10 +40,10 @@ Install development dependencies:
 npm install
 ```
 
-Run the application using WebStorm's built-in HTTP server or:
+Run the application using WebStorm's built-in HTTP server or npm start:
 
 ```bash
-python3 -m http.server 8000
+npm start
 ```
 
 Open http://localhost:8000 in your browser.
@@ -64,7 +64,3 @@ SessionStorage is used to remember the selected project and active view.
 Cookies are used to remember the selected theme.
 
 The application does not require a backend or an external database.
-
-## Author
-
-Ani Chichinadze
